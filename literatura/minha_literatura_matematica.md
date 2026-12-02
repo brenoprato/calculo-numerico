@@ -2,13 +2,13 @@
 
 **Disciplina:** Cálculo Numérico — UNIFESP SJC  
 **Docente:** Profª. Raquel J. Lobosco  
-**Literatura escolhida pela dupla:** Breno Porto Pinheiro do Prado (RA: 185196) e Guilherme Bento Ramos (RA: 185226)
+**Aluno:** Breno Porto Pinheiro do Prado — RA: 185196
 
 ---
 
 ## A obra escolhida
 
-Para esta atividade, nós escolhemos o soneto ***"A la divina proporción"***, do poeta espanhol **Rafael Alberti** (1902–1999), publicado no livro *A la pintura: poema del color y la línea* (Editorial Losada, 1948).
+Para esta atividade, escolhi o soneto ***"A la divina proporción"***, do poeta espanhol **Rafael Alberti** (1902–1999), publicado no livro *A la pintura: poema del color y la línea* (Editorial Losada, 1948).
 
 *A la pintura* reúne poemas sobre cor, forma e geometria. Nesse soneto em particular, Alberti faz uma homenagem direta à **razão áurea ($\varphi$)** — a mesma "divina proporção" do tratado homônimo de Luca Pacioli (1509), ilustrado por Leonardo da Vinci. Logo nos primeiros versos, o poeta retoma a definição clássica de Euclides (a divisão em *média e extrema razão*):
 
@@ -40,7 +40,7 @@ Além de aparecer nas faces pentagonais do dodecaedro citado por Alberti (onde a
 
 ## Relação com Cálculo Numérico
 
-O que mais nos chamou atenção ao relacionar o poema com a disciplina é que $\varphi$ pode ser obtido com os próprios métodos que implementamos nas atividades:
+O que mais me chamou atenção ao relacionar o poema com a disciplina é que $\varphi$ pode ser obtido com os próprios métodos que implementamos nas atividades:
 
 - **Zeros de funções:** $\varphi$ é a raiz positiva de $f(x) = x^2 - x - 1 = 0$ (resolvível por Bisseção, Newton ou Secante).
 - **Ponto fixo:** usando $x_{k+1} = 1 + \frac{1}{x_k}$ com $x_0 = 1$, cada iteração gera exatamente um quociente da sequência de Fibonacci:
@@ -58,15 +58,23 @@ Como $\varphi$ é irracional, o computador nunca o armazena de forma exata, mas 
 
 ---
 
-## Por que escolhemos este texto
+## Por que escolhi este texto
 
-Escolhemos esse soneto porque ele foge da visão puramente mecânica da matemática. No dia a dia da disciplina, lidamos muito com erros, tolerâncias e algoritmos; ver um poeta tratar uma proporção geométrica — ligada diretamente a Fibonacci e a métodos iterativos — como expressão de beleza mostra um lado diferente e bem mais interessante do mesmo assunto.
+Escolhi esse soneto porque ele foge da visão puramente mecânica da matemática. No dia a dia da disciplina, lidamos muito com erros, tolerâncias e algoritmos; ver um poeta tratar uma proporção geométrica — ligada diretamente a Fibonacci e a métodos iterativos — como expressão de beleza mostra um lado diferente e bem mais interessante do mesmo assunto.
 
 ---
 
 ## Referências
 
 - ALBERTI, Rafael. *A la pintura: poema del color y la línea*. Buenos Aires: Editorial Losada, 1948.
+- DEL OLMO ITURRIARTE, Almudena. *Rafael Alberti. A la pintura*. Universidad de las Islas Baleares / RIUMA (Universidad de Málaga), acesso aberto.
 - FIBONACCI (Leonardo de Pisa). *Liber Abaci*. 1202. (Ed. moderna: SIGLER, L. E. *Fibonacci's Liber Abaci*. New York: Springer, 2002.)
 - PACIOLI, Luca. *De divina proportione*. Veneza: Paganino Paganini, 1509.
 - LIVIO, Mario. *Razão Áurea: a história de Fi, um número surpreendente*. Trad. Marco Shinobu Matsumura. Rio de Janeiro: Record, 2006.
+
+### Material em PDF nesta pasta
+
+Como *A la pintura* (1948) segue protegido por direitos autorais, o livro de Rafael Alberti não está incluído em PDF. Para acompanhar a leitura, disponibilizei nesta pasta dois arquivos de acesso livre:
+
+- [De_Divina_Proportione_Luca_Pacioli_1509.pdf](./De_Divina_Proportione_Luca_Pacioli_1509.pdf) — edição veneziana de 1509 de *De divina proportione*, de Luca Pacioli (com ilustrações de Leonardo da Vinci), obra clássica em domínio público que inspira o soneto (digitalização do Getty Research Institute via Internet Archive).
+- [Estudo_A_la_Pintura_Rafael_Alberti_UMA.pdf](./Estudo_A_la_Pintura_Rafael_Alberti_UMA.pdf) — estudo acadêmico de acesso aberto sobre *A la pintura*, de Almudena del Olmo Iturriarte, disponibilizado pelo repositório institucional da Universidad de Málaga (RIUMA).
