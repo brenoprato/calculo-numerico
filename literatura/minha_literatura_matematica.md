@@ -8,73 +8,64 @@
 
 ## A obra escolhida
 
-Para esta atividade, escolhi o soneto ***"A la divina proporción"***, do poeta espanhol **Rafael Alberti** (1902–1999), publicado no livro *A la pintura: poema del color y la línea* (Editorial Losada, 1948).
+Para esta atividade, escolhi o poema ***"O Binómio de Newton"***, escrito por **Fernando Pessoa** (1888–1935) sob o heterônimo de **Álvaro de Campos** — justamente o heterônimo engenheiro da obra pessoana. O poema faz parte da coletânea [Poemas Completos de Álvaro de Campos](./Poemas_Completos_Alvaro_de_Campos_Fernando_Pessoa.pdf) (página 205 do PDF em português disponível nesta pasta, em domínio público):
 
-*A la pintura* reúne poemas sobre cor, forma e geometria. Nesse soneto em particular, Alberti faz uma homenagem direta à **razão áurea ($\varphi$)** — a mesma "divina proporção" do tratado homônimo de Luca Pacioli (1509), ilustrado por Leonardo da Vinci. Logo nos primeiros versos, o poeta retoma a definição clássica de Euclides (a divisão em *média e extrema razão*):
+> *O Binómio de Newton é tão belo como a Vénus de Milo.*  
+> *O que há é pouca gente para dar por isso.*  
+> *óóóó — óóóóóóóóó — óóóóóóóóóóóóóóó*  
+> *(O vento lá fora.)*  
+> — Fernando Pessoa (Álvaro de Campos)
 
-> *"A ti, maravillosa disciplina,*  
-> *media, extrema razón de la hermosura..."*  
-> — Rafael Alberti, *A la pintura* (1948)
-
-Ao longo do poema, Alberti liga essa proporção à harmonia visual (*"cárcel feliz de la retina"*), aos cinco sólidos platônicos e, em especial, ao dodecaedro (*"dodecaedro azul, arco sonoro"*).
+Em apenas quatro linhas, o texto coloca lado a lado um resultado clássico da matemática e uma das esculturas mais conhecidas da arte ocidental. O contraste com o vento lá fora reforça a provocação central do poema: a beleza da matemática está ali, mas passa despercebida por quase todo mundo.
 
 ---
 
-## Razão áurea e sequência de Fibonacci
+## A matemática por trás do poema
 
-Na geometria, um segmento dividido em partes $a$ e $b$ ($a > b > 0$) segue a razão áurea quando:
-
-$$
-\frac{a + b}{a} = \frac{a}{b} = \varphi \implies \varphi^2 - \varphi - 1 = 0 \implies \varphi = \frac{1 + \sqrt{5}}{2} \approx 1{,}6180339887\ldots
-$$
-
-Esse mesmo número aparece naturalmente na **sequência de Fibonacci** ($F_0 = 0$, $F_1 = 1$, $F_n = F_{n-1} + F_{n-2}$), apresentada por Leonardo de Pisa em *Liber Abaci* (1202). Conforme avançamos na sequência ($1, 1, 2, 3, 5, 8, 13, 21, \ldots$), a razão entre termos consecutivos converge para $\varphi$:
+Para expoentes inteiros não negativos $n$, o **Binômio de Newton** expande qualquer potência de uma soma de forma fechada e simétrica:
 
 $$
-\lim_{n \to \infty} \frac{F_{n+1}}{F_n} = \varphi
+(a + b)^n = \sum_{k=0}^{n} \binom{n}{k} a^{n-k} b^k, \qquad \binom{n}{k} = \frac{n!}{k!(n-k)!}
 $$
 
-Além de aparecer nas faces pentagonais do dodecaedro citado por Alberti (onde a razão entre diagonal e lado é exatamente $\varphi$), os números de Fibonacci também surgem na natureza, como nas espirais de sementes de girassóis e escamas de pinhas, por uma questão prática de eficiência no empacotamento.
+Os coeficientes $\binom{n}{k}$ formam o **Triângulo de Pascal**, cuja simetria $\binom{n}{k} = \binom{n}{n-k}$ e recorrência $\binom{n}{k} = \binom{n-1}{k-1} + \binom{n-1}{k}$ condensam propriedades de álgebra e combinatória em uma única estrutura.
+
+O grande salto de Isaac Newton (por volta de 1665) foi generalizar essa expressão para expoentes reais $\alpha$ (não apenas inteiros positivos), transformando a soma finita em uma série infinita válida para $|x| < 1$:
+
+$$
+(1 + x)^\alpha = 1 + \alpha x + \frac{\alpha(\alpha - 1)}{2!}x^2 + \frac{\alpha(\alpha - 1)(\alpha - 2)}{3!}x^3 + \cdots
+$$
 
 ---
 
 ## Relação com Cálculo Numérico
 
-O que mais me chamou atenção ao relacionar o poema com a disciplina é que $\varphi$ pode ser obtido com os próprios métodos que implementamos nas atividades:
+O que mais me chamou atenção ao ligar esse poema à disciplina é o quanto o Binômio de Newton aparece nos problemas práticos que resolvemos em Cálculo Numérico:
 
-- **Zeros de funções:** $\varphi$ é a raiz positiva de $f(x) = x^2 - x - 1 = 0$ (resolvível por Bisseção, Newton ou Secante).
-- **Ponto fixo:** usando $x_{k+1} = 1 + \frac{1}{x_k}$ com $x_0 = 1$, cada iteração gera exatamente um quociente da sequência de Fibonacci:
+- **Propagação de erros (Atividade Prática I):** ao analisar a vazão $Q \propto r^4$ em um nanocateter, expandimos $\left(1 + \frac{\Delta r}{r}\right)^4 - 1 = 4\frac{\Delta r}{r} + 6\left(\frac{\Delta r}{r}\right)^2 + 4\left(\frac{\Delta r}{r}\right)^3 + \left(\frac{\Delta r}{r}\right)^4$, justificando diretamente a aproximação linear $\frac{\Delta Q}{Q} \approx 4\frac{\Delta r}{r}$ e evitando cancelamento catastrófico.
+- **Aproximação polinomial e erro de truncamento:** truncar a série binomial generalizada no termo de grau $N$ permite calcular raízes e potências apenas com somas e multiplicações. Para $\sqrt{1{,}2} = (1 + 0{,}2)^{1/2} \approx 1{,}0954451150$:
 
-| $n$ | $F_n$ | $F_{n+1}$ | $F_{n+1} / F_n$ | $\lvert F_{n+1}/F_n - \varphi \rvert$ |
-| :---: | :---: | :---: | :---: | :---: |
-| 1 | 1 | 1 | `1.0000000000` | `6.180e-01` |
-| 3 | 2 | 3 | `1.5000000000` | `1.180e-01` |
-| 5 | 5 | 8 | `1.6000000000` | `1.803e-02` |
-| 8 | 21 | 34 | `1.6190476190` | `1.014e-03` |
-| 10 | 55 | 89 | `1.6181818182` | `1.478e-04` |
-| 15 | 610 | 987 | `1.6180327869` | `1.202e-06` |
+| Grau $N$ | Aproximação $P_N(0{,}2)$ | Erro Absoluto $\lvert P_N(0{,}2) - \sqrt{1{,}2} \rvert$ |
+| :---: | :---: | :---: |
+| 0 | `1.0000000000` | `9.545e-02` |
+| 1 | `1.1000000000` | `4.555e-03` |
+| 2 | `1.0950000000` | `4.451e-04` |
+| 3 | `1.0955000000` | `5.488e-05` |
+| 4 | `1.0954375000` | `7.615e-06` |
+| 5 | `1.0954462500` | `1.135e-06` |
 
-Como $\varphi$ é irracional, o computador nunca o armazena de forma exata, mas a iteração permite aproximá-lo até o limite da precisão de máquina.
+Com poucos termos, o erro de truncamento cai rapidamente de $10^{-2}$ para a ordem de $10^{-6}$.
 
 ---
 
 ## Por que escolhi este texto
 
-Escolhi esse soneto porque ele foge da visão puramente mecânica da matemática. No dia a dia da disciplina, lidamos muito com erros, tolerâncias e algoritmos; ver um poeta tratar uma proporção geométrica — ligada diretamente a Fibonacci e a métodos iterativos — como expressão de beleza mostra um lado diferente e bem mais interessante do mesmo assunto.
+Escolhi esse poema porque ele diz de forma direta algo que normalmente fica escondido atrás das contas da disciplina. Em Cálculo Numérico passamos a maior parte do tempo lidando com tolerâncias, erros e algoritmos; ler um poema curto em português — escrito justamente pelo heterônimo engenheiro de Fernando Pessoa — tratando uma fórmula matemática como algo esteticamente belo muda a maneira de olhar para o assunto.
 
 ---
 
 ## Referências
 
-- ALBERTI, Rafael. *A la pintura: poema del color y la línea*. Buenos Aires: Editorial Losada, 1948.
-- DEL OLMO ITURRIARTE, Almudena. *Rafael Alberti. A la pintura*. Universidad de las Islas Baleares / RIUMA (Universidad de Málaga), acesso aberto.
-- FIBONACCI (Leonardo de Pisa). *Liber Abaci*. 1202. (Ed. moderna: SIGLER, L. E. *Fibonacci's Liber Abaci*. New York: Springer, 2002.)
-- PACIOLI, Luca. *De divina proportione*. Veneza: Paganino Paganini, 1509.
-- LIVIO, Mario. *Razão Áurea: a história de Fi, um número surpreendente*. Trad. Marco Shinobu Matsumura. Rio de Janeiro: Record, 2006.
-
-### Material em PDF nesta pasta
-
-Como *A la pintura* (1948) segue protegido por direitos autorais, o livro de Rafael Alberti não está incluído em PDF. Para acompanhar a leitura, disponibilizei nesta pasta dois arquivos de acesso livre:
-
-- [De_Divina_Proportione_Luca_Pacioli_1509.pdf](./De_Divina_Proportione_Luca_Pacioli_1509.pdf) — edição veneziana de 1509 de *De divina proportione*, de Luca Pacioli (com ilustrações de Leonardo da Vinci), obra clássica em domínio público que inspira o soneto (digitalização do Getty Research Institute via Internet Archive).
-- [Estudo_A_la_Pintura_Rafael_Alberti_UMA.pdf](./Estudo_A_la_Pintura_Rafael_Alberti_UMA.pdf) — estudo acadêmico de acesso aberto sobre *A la pintura*, de Almudena del Olmo Iturriarte, disponibilizado pelo repositório institucional da Universidad de Málaga (RIUMA).
+- PESSOA, Fernando (Álvaro de Campos). *Poemas Completos de Álvaro de Campos*. Domínio Público (edição digital em português disponível nesta pasta em [Poemas_Completos_Alvaro_de_Campos_Fernando_Pessoa.pdf](./Poemas_Completos_Alvaro_de_Campos_Fernando_Pessoa.pdf), poema *"O Binómio de Newton"* na p. 205; acervo Internet Archive, Public Domain Mark 1.0).
+- PESSOA, Fernando. *Poesias de Álvaro de Campos*. Lisboa: Ática, 1944.
+- BURDEN, R. L.; FAIRES, J. D. *Análise Numérica*. 8ª ed. São Paulo: Cengage Learning, 2008.

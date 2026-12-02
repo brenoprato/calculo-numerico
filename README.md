@@ -21,11 +21,10 @@ calculo-numerico/
 │   └── atc_interpolacao_erros/# Tarefa investigativa de erros em Interpolação e Splines
 ├── aulas/                     # Notebooks das aulas com os exercícios de final de aula resolvidos
 │   └── README.md
-├── literatura/                # Minha Literatura Matemática + PDFs de referência
+├── literatura/                # Minha Literatura Matemática + PDF da obra em português
 │   ├── README.md
 │   ├── minha_literatura_matematica.md
-│   ├── De_Divina_Proportione_Luca_Pacioli_1509.pdf
-│   └── Estudo_A_la_Pintura_Rafael_Alberti_UMA.pdf
+│   └── Poemas_Completos_Alvaro_de_Campos_Fernando_Pessoa.pdf
 └── materiais/                 # Materiais de apoio para estudo e consultas rápidas
     ├── README.md
     └── stencil_python_breno_CN.pdf
@@ -39,7 +38,7 @@ calculo-numerico/
 | :--- | :--- |
 | [atividades/](atividades/README.md) | Todas as 7 atividades avaliativas da disciplina, cada uma com notebook executável (link direto para o Google Colab), enunciado/anexos e `README.md` detalhado. |
 | [aulas/](aulas/README.md) | Notebooks das aulas da disciplina com todos os exercícios de final de aula resolvidos e executados em Python. |
-| [literatura/](literatura/README.md) | Atividade individual [minha_literatura_matematica.md](literatura/minha_literatura_matematica.md) (sobre *"A la divina proporción"*, de Rafael Alberti, razão áurea e Fibonacci) acompanhada dos PDFs em domínio público / acesso aberto. |
+| [literatura/](literatura/README.md) | Atividade individual [minha_literatura_matematica.md](literatura/minha_literatura_matematica.md) (sobre *"O Binómio de Newton"*, de Fernando Pessoa / Álvaro de Campos) acompanhada do livro completo em português ([PDF](literatura/Poemas_Completos_Alvaro_de_Campos_Fernando_Pessoa.pdf), domínio público). |
 | [materiais/](materiais/README.md) | Guia rápido ([stencil_python_breno_CN.pdf](materiais/stencil_python_breno_CN.pdf)) com comandos de Python, NumPy e Matplotlib para Cálculo Numérico. |
 
 ---
